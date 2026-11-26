@@ -1,18 +1,20 @@
-﻿namespace balatro
-{
-    class Program
+﻿
+    using balatro;
+
+        class Program
     {
-        static void Main(string[] args)
+        static void Main()
         {
-            Console.WriteLine("Hello, World!");
+            Deck deck = new Deck();
+            deck.ResetAndShuffle();
 
-            Console.WriteLine("hoi klas 2");
+            List<Card> hand = deck.Cards.Take(8).ToList();
 
-            int cookies = 5;
-            float test = 4.0f;
-
-           Card mijnkaart = new Card("king", Suit.HEARTS);
-            mijnkaart.PrintMe();
+            foreach (Card kaart in hand)
+            {
+                Console.WriteLine(kaart.Rank + " of " + kaart.Suit);
+            }
         }
     }
-}
+
+

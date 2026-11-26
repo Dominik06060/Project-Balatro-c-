@@ -2,24 +2,18 @@
 using System.Collections.Generic;
 using System.Text;
 
-namespace balatro
+       public enum Suit {DIAMONDS, HEARTS, SPADES, CLUBS}
+        
+        public enum Rank { two = 2, three, four, five, six, seven, eight, nine, ten, Jack, Queen, King, Ace}
+public class Card
 {
-    class Card
+    public Rank Rank { get; }
+    public Suit Suit { get; }
+
+    public Card(Rank rank, Suit suit)
     {
-        string number;
-        Suit suit;
-
-        public Card(string number, Suit suit)
-        {
-            this.number = number;
-            this.suit = suit;
-
-            this.suit = Suit.DIAMONDS;
-        }
-        public int PrintMe()
-        {
-            Console.WriteLine(this.suit + this.number);
-            return 1;
-        }
+        Rank = rank;
+        Suit = suit;
     }
 }
+   
